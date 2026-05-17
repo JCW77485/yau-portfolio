@@ -1,0 +1,61 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #141218;
+    color: #ffffff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.module {
+    width: 100%;
+    margin-bottom: 0; /* Behance often has no spacing between project modules */
+}
+
+.image-module img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.image-module.standard-width {
+    max-width: 1200px; /* Standard Behance width is often around this */
+}
+
+.text-module {
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+/* Ensure links in text modules are styled correctly */
+.text-module a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.text-module .underline {
+    text-decoration: underline;
+}
+
+.italic { font-style: italic; }
+.bold { font-weight: bold; }
+
+@media (max-width: 1400px) {
+    .container {
+        width: 100%;
+    }
+}
