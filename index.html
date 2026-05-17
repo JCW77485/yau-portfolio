@@ -3,11 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio 2025</title>
+    <title>Ulukibaba | Portfolio 2025 | Illustration & Design</title>
+    <meta name="description" content="Explore the 2025 portfolio of Ulukibaba, featuring unique illustrations, design projects, and creative works. Contact for collaborations at ulukibaba@gmail.com.">
+    <meta name="keywords" content="Ulukibaba, Portfolio 2025, Illustration, Graphic Design, Art, Creative Portfolio, Uluki Design">
+    <meta name="author" content="Ulukibaba">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ulukibaba | Portfolio 2025">
+    <meta property="og:description" content="Explore the creative works and illustrations of Ulukibaba.">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
+    <header class="search-container">
+        <input type="text" id="searchInput" placeholder="Search portfolio projects..." aria-label="Search portfolio">
+    </header>
+
+    <div class="container" id="portfolioContainer">
         <div class="module image-module ">
             <img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/c35116230863459.687f9273e7a71.gif" alt="">
         </div>
@@ -108,5 +121,23 @@
             <img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/bb8bd4230863459.68baea0587c6f.gif" alt="Image may contain: cartoon, illustration and poster">
         </div>
     </div>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const modules = document.querySelectorAll('.module');
+
+            modules.forEach(module => {
+                const text = module.innerText.toLowerCase();
+                const alt = module.querySelector('img') ? module.querySelector('img').alt.toLowerCase() : '';
+
+                if (text.includes(searchTerm) || alt.includes(searchTerm)) {
+                    module.style.display = 'block';
+                } else {
+                    module.style.display = 'none';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
